@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<!-- Indique au navigateur que le document utilise HTML5 -->
+
+<html lang="fr">
+<!-- Début du document HTML en français -->
+
+<head>
+
+    <!-- Encodage des caractères pour accepter les accents -->
+    <meta charset="UTF-8">
+
+    <!-- Rend le site responsive sur téléphone et tablette -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titre affiché dans l'onglet du navigateur -->
+    <title>AgriBénin - Agriculture au Bénin</title>
+
+    <!-- Bootstrap CSS (CDN officiel) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bibliothèque d'icônes Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Liaison avec le fichier CSS -->
+    <style>
+        /* ==========================================
+           RESET GENERAL
+           Supprime les marges et espacements par défaut
+        ========================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* Permet un défilement fluide */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Style général du corps de la page */
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           HEADER
+           Barre de navigation
+        ========================================== */
+
+        header {
+            /* Fixe le menu en haut de la page */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #1b5e20;
+            /* Flexbox */
+            display: flex;
+            /* Espace logo et menu */
+            justify-content: space-between;
+            /* Centre verticalement */
+            align-items: center;
+            padding: 20px 8%;
+            z-index: 1000;
+            /* Ombre */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
+        }
+
+        /* Logo */
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Icône du logo */
+        .logo i {
+            margin-right: 8px;
+        }
+
+        .logo a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Bouton burger (caché par défaut) */
+        .burger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: white;
+            background: none;
+            border: none;
+        }
+
+        /* Liste du menu */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin-bottom: 0;
+        }
+
+        /* Liens du menu */
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        /* Effet au survol */
+        nav a:hover {
+            color: #ffd54f;
+        }
+
+        /* ==========================================
+           HERO SECTION
+        ========================================== */
+
+        .hero {
+            min-height: 100vh;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            animation: slider 20s infinite;
+        }
+
+        @keyframes slider {
+
+            0%,
+            20% {
+                background-image: url(image/photo.png);
+            }
+
+            21%,
+            50% {
+                background-image: url(image/photo4.png);
+            }
+
+            51%,
+            70% {
+                background-image: url(image/photo5.png);
+            }
+
+            71%,
+            100% {
+                background-image: url(image/photo6.png);
+            }
+        }
+
+        /* Contenu principal */
+        .hero-content {
+            color: white;
+            animation: fadeIn 2s ease;
+        }
+
+        /* Titre principal */
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* Texte descriptif */
+        .hero-content p {
+            max-width: 700px;
+            margin: auto;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+
+        /* ==========================================
+           BOUTON
+        ========================================== */
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            background-color: #4caf50;
+            padding: 14px 35px;
+            border-radius: 30px;
+            transition: .4s;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Animation hover */
+        .btn:hover {
+            transform: scale(1.08);
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        /* ==========================================
+           SECTIONS
+        ========================================== */
+
+        .section {
+            padding: 100px 8%;
+        }
+
+        .section h2 {
+            text-align: center;
+            color: #1b5e20;
+            margin-bottom: 40px;
+            font-size: 2.3rem;
+        }
+
+        .section p {
+            text-align: center;
+        }
+
+        /* ==========================================
+           SECTION A PROPOS
+        ========================================== */
+
+        .about-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        /* Carte */
+        .about-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+            transition: 0.4s;
+        }
+
+        /* Animation */
+        .about-box:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Icône */
+        .about-box i {
+            font-size: 45px;
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        /* ==========================================
+           CULTURES
+        ========================================== */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+            transition: .4s;
+        }
+
+        /* Effet hover */
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Image */
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        /* Titre */
+        .card h3 {
+            padding: 15px;
+            color: #1b5e20;
+        }
+
+        /* Description */
+        .card p {
+            padding: 0 15px 20px;
+            text-align: left;
+        }
+
+        /* ==========================================
+           STATISTIQUES
+        ========================================== */
+
+        .stats {
+            background-color: #1b5e20;
+            color: white;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            text-align: center;
+            padding: 70px 8%;
+        }
+
+        /* Chiffres */
+        .stat-box h2 {
+            font-size: 3rem;
+        }
+
+        /* ==========================================
+           SERVICES
+        ========================================== */
+
+        .service-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .service {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+            transition: 0.4s;
+        }
+
+        /* Zoom */
+        .service:hover {
+            transform: scale(1.05);
+        }
+
+        .service i {
+            font-size: 45px;
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        /* ==========================================
+           GALERIE
+        ========================================== */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* ==========================================
+           FORMULAIRE
+        ========================================== */
+
+        .contact form {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+        }
+
+        /* Champs du formulaire */
+        .contact input,
+        .contact textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        /* Bouton */
+        .contact button {
+            width: 100%;
+            border: none;
+            padding: 15px;
+            background: #2e7d32;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        /* Hover bouton */
+        .contact button:hover {
+            background: #1b5e20;
+        }
+
+        /* ==========================================
+           FOOTER
+        ========================================== */
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* ==========================================
+           ANIMATION
+        ========================================== */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==========================================
+           RESPONSIVE
+           Adaptation tablette et téléphone
+        ========================================== */
+
+        /* Tablette (jusqu'à 992px) */
+        @media(max-width:992px) {
+            /* Burger menu visible sur tablette */
+            .burger {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 70%;
+                height: calc(100vh - 80px);
+                background-color: #1b5e20;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 40px;
+                gap: 30px;
+                transition: left 0.4s ease;
+                box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+                z-index: 999;
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px 0;
+                font-size: 1.2rem;
+            }
+
+            /* Ajustement header */
+            header {
+                padding: 15px 5%;
+            }
+
+            /* Section À propos : 3 cartes sur une seule ligne sur tablette */
+            .about-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+
+            .about-box {
+                padding: 20px;
+            }
+
+            .about-box p {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Petit écran (moins de 768px) - Les cartes À propos passent en colonne */
+        @media(max-width:768px) {
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .section {
+                padding: 80px 5%;
+            }
+
+            .stats {
+                padding: 50px 5%;
+            }
+
+            .stat-box h2 {
+                font-size: 2.2rem;
+            }
+
+            nav ul {
+                width: 80%;
+                top: 75px;
+            }
+        }
+
+        /* Très petits écrans */
+        @media(max-width:480px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                padding: 10px 25px;
+            }
+
+            .section h2 {
+                font-size: 1.8rem;
+            }
+
+            .about-box,
+            .service {
+                padding: 20px;
+            }
+
+            nav ul {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ==================================================
+         HEADER : En-tête du site
+         Contient le logo et le menu de navigation
+    =================================================== -->
+    <header>
+
+        <!-- Logo du site -->
+        <div class="logo">
+
+            <!-- Icône plante -->
+            <i class="fa-solid fa-seedling"></i>
+
+            <a href="#">AgroBénin</a>
+
+        </div>
+
+        <!-- Bouton burger -->
+        <button class="burger" id="burgerBtn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Menu de navigation -->
+        <nav>
+            <ul id="navMenu">
+                <!-- Chaque lien mène à une section du site -->
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#cultures">Cultures</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- ==================================================
+         SECTION HERO
+         Première partie visible du site
+    =================================================== -->
+    <section id="accueil" class="hero">
+
+        <!-- Contenu central de la bannière -->
+        <div class="hero-content">
+
+            <!-- Grand titre principal -->
+            <h1>Promouvons l'Agriculture au Bénin</h1>
+
+            <!-- Description -->
+            <p>
+                Découvrons ensemble les richesses agricoles
+                du Bénin et soutenons les producteurs locaux.
+            </p>
+
+            <!-- Bouton vers la section suivante -->
+            <a href="#apropos" class="btn">
+                Découvrir
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ==================================================
+         SECTION A PROPOS
+         Présentation du projet
+    =================================================== -->
+    <section id="apropos" class="section">
+
+        <h2>À Propos</h2>
+
+        <p>
+            L'agriculture est un pilier essentiel
+            de l'économie béninoise.Elle
+            joue un rôle fondamental dans le développement 
+            économique et social du Bénin et constitue 
+            la principale source de revenus pour une grande
+            partie de la population, notamment en milieu rural.
+        </p>
+
+        <!-- Conteneur regroupant les cartes -->
+        <div class="about-container">
+
+            <!-- Carte 1 -->
+            <div class="about-box">
+
+                <i class="fa-solid fa-tractor"></i>
+
+                <h3>Production</h3>
+
+                <p>
+                    Valorisation des cultures locales.
+                    La production agricole au Bénin repose
+                    principalement sur les cultures vivrières 
+                    comme le maïs, le manioc, l'igname et le riz, 
+                    ainsi que sur des cultures de rente comme le coton et 
+                    l'anacarde. Elle joue un rôle essentiel dans l'alimentation 
+                    de la population et dans l'économie nationale. Malgré certains 
+                    défis comme le manque de modernisation, le secteur agricole reste 
+                    en constante évolution grâce aux efforts des producteurs et des autorités.
+                </p>
+
+            </div>
+
+            <!-- Carte 2 -->
+            <div class="about-box">
+
+                <i class="fa-solid fa-wheat-awn"></i>
+
+                <h3>Innovation</h3>
+
+                <p>
+                    Modernisation des techniques agricoles.
+                    L'innovation dans l'agriculture au Bénin 
+                    repose sur l'utilisation de techniques 
+                    modernes comme l'irrigation, les semences 
+                    améliorées, les machines agricoles et les outils 
+                    numériques. Elle permet d'augmenter la production, de 
+                    réduire la pénibilité du travail et d'améliorer les revenus 
+                    des agriculteurs. Malgré certains défis liés au coût et à l'accès, 
+                    elle représente un levier important pour moderniser le secteur agricole.
+                </p>
+
+            </div>
+
+            <!-- Carte 3 -->
+            <div class="about-box">
+
+                <i class="fa-solid fa-leaf"></i>
+
+                <h3>Durabilité</h3>
+
+                <p>
+                    Protection de l'environnement.
+                    La durabilité en agriculture au Bénin vise
+                    à produire tout en protégeant les sols, l'eau 
+                    et la biodiversité. Elle encourage des pratiques 
+                    comme la rotation des cultures, l'utilisation 
+                    d'engrais naturels et l'agroforesterie. 
+                    Elle permet de préserver l'environnement tout en 
+                    assurant une production stable et des revenus durables pour les agriculteurs.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ==================================================
+         SECTION CULTURES
+         Présentation des principales cultures
+    =================================================== -->
+    <section id="cultures" class="section">
+
+        <h2>Nos Cultures Principales</h2>
+
+        <!-- Conteneur des cartes -->
+        <div class="cards">
+
+            <!-- Carte Maïs -->
+            <div class="card">
+
+                <img src="image/photo1.jpeg" alt="Culture de maïs">
+
+                <h3>Maïs</h3>
+
+                <p>
+                    Aliment de base largement cultivé au Bénin.
+                    Le maïs est une culture vivrière essentielle au Bénin. 
+                    Cultivé dans tout le pays, il sert de base alimentaire à 
+                    la population et est utilisé dans plusieurs plats traditionnels. 
+                    Sa production dépend des saisons et joue un rôle important dans la sécurité alimentaire 
+                    et l'économie rurale.
+                    Mais sa production à grande échelle se concentre surtout dans les régions du Nord comme 
+                    le Borgou, l'Alibori, la Donga et l'Atacora. Ces zones disposent de grandes surfaces 
+                    agricoles et de conditions climatiques favorables, ce qui en fait les principales 
+                    zones de production.
+                </p>
+
+            </div>
+
+            <!-- Carte Coton -->
+            <div class="card">
+
+                <img src="image/photo2.jpeg" alt="Culture de coton">
+
+                <h3>Coton</h3>
+
+                <p>
+                    Principal produit agricole d'exportation.
+                    Le coton est l'un des produits agricoles les plus importants pour 
+                    l'économie béninoise, avec une production importante dans plusieurs départements du pays.
+                    Il est cultivé surtout dans le Nord et le Centre du pays, notamment dans les régions du Borgou, 
+                    de l'Alibori, de l'Atacora et de la Donga. Il joue un rôle essentiel dans l'économie nationale 
+                    grâce à son exportation et à la création de revenus pour les producteurs.Il est cultivé 
+                    principalement dans les régions du Nord, notamment dans les départements du Borgou, 
+                    de l'Alibori, de la Donga et de l'Atacora.
+                </p>
+
+            </div>
+
+            <!-- Carte Ananas -->
+            <div class="card">
+
+                <img src="image/photo3.jpeg" alt="Culture d'ananas">
+
+                <h3>Ananas</h3>
+
+                <p>
+                    Produit reconnu pour sa qualité.
+                    L'ananas est une culture fruitière très importante au Bénin, 
+                    principalement cultivée dans le Sud du pays (Atlantique, Ouémé, Zou). 
+                    Très apprécié pour sa qualité et son goût sucré, il est destiné à la 
+                    consommation locale et à l'exportation. Il constitue une source importante 
+                    de revenus pour de nombreux producteurs et est de plus en plus transformé 
+                    en jus et produits dérivés.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ==================================================
+         SECTION STATISTIQUES
+         Chiffres importants
+    =================================================== -->
+    <section class="stats">
+
+        <div class="stat-box">
+
+            <h2>70%</h2>
+
+            <p>Population active</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h2>5000+</h2>
+
+            <p>Producteurs</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h2>12</h2>
+
+            <p>Départements</p>
+
+        </div>
+
+    </section>
+
+    <!-- ==================================================
+         SECTION SERVICES
+    =================================================== -->
+    <section id="services" class="section">
+
+        <h2>Nos Services</h2>
+
+        <div class="service-container">
+
+            <div class="service">
+
+                <i class="fa-solid fa-user-graduate"></i>
+
+                <h3>Formation</h3>
+
+                <p>
+                    Formation des producteurs agricoles.
+                    Nous offrons des formations en production agricole pour 
+                    les jeunes et les agriculteurs. Ces formations permettent
+                    d'apprendre les techniques modernes de culture, d'améliorer 
+                    les rendements et de mieux gérer les exploitations agricoles. 
+                    Elles contribuent au développement de l'agriculture au Bénin et à la création d'emplois.
+                </p>
+
+            </div>
+
+            <div class="service">
+
+                <i class="fa-solid fa-handshake"></i>
+
+                <h3>Accompagnement</h3>
+
+                <p>
+                    Suivi des projets agricoles.
+                    Nous accompagnons les producteurs dans la mise en œuvre de leurs projets agricoles, 
+                    en leur fournissant le soutien nécessaire pour assurer leur succès.
+                    Nous offrons des conseils techniques, un accès à des ressources et un suivi personnalisé 
+                    pour aider les agriculteurs à surmonter les défis et à atteindre leurs objectifs de production.
+                </p>
+
+            </div>
+
+            <div class="service">
+
+                <i class="fa-solid fa-store"></i>
+
+                <h3>Commercialisation</h3>
+
+                <p>
+                    Promotion des produits locaux.
+                    Nous aidons les producteurs à commercialiser leurs produits agricoles en facilitant l'accès aux marchés locaux et internationaux.
+                    Nous organisons des événements de promotion, mettons en relation les producteurs avec des acheteurs
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ==================================================
+         SECTION CONTACT
+         Formulaire permettant d'envoyer un message
+    =================================================== -->
+    <section id="contact" class="section contact">
+
+        <h2>Contactez-nous</h2>
+
+        <form id="contactForm">
+
+            <!-- Champ Nom -->
+            <input type="text" id="name" placeholder="Votre nom" required>
+
+            <!-- Champ Email -->
+            <input type="email" id="email" placeholder="Votre email" required>
+
+            <!-- Champ Sujet -->
+            <input type="text" id="subject" placeholder="Sujet" required>
+
+            <!-- Zone de texte -->
+            <textarea id="message" rows="6" placeholder="Votre message" required></textarea>
+
+            <!-- Bouton d'envoi -->
+            <button type="submit">Envoyer</button>
+
+        </form>
+
+    </section>
+
+    <!-- ==================================================
+         FOOTER
+         Bas de page
+    =================================================== -->
+    <footer>
+
+        <p>
+            © 2026 AgriBénin - Tous droits réservés
+        </p>
+
+    </footer>
+
+    <!-- Script pour le burger menu et la gestion du formulaire -->
+    <script>
+        // Burger menu toggle
+        const burgerBtn = document.getElementById('burgerBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        burgerBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Fermer le menu lorsqu'on clique sur un lien
+        const navLinks = document.querySelectorAll('#navMenu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Fermer le menu si on clique à l'extérieur
+        document.addEventListener('click', (e) => {
+            if (!burgerBtn.contains(e.target) && !navMenu.contains(e.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Gestion simple du formulaire (empêche l'envoi et affiche une alerte)
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Merci pour votre message ! Nous vous répondrons dans les meilleurs délais.');
+                contactForm.reset();
+            });
+        }
+    </script>
+
+    <!-- Bootstrap JS (optionnel mais conservé) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
